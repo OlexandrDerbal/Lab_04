@@ -1,0 +1,14 @@
+digraph service {
+graph [bgcolor=white, nodesep=.26, ranksep=.5, pad=.08]
+node [shape=box,style=filled,fillcolor="#EDF3F7",fontname="DejaVu Sans",fontsize=12,color="#345570",margin="0.12,0.08"]
+edge [color="#345570"]
+CheckoutService [fillcolor="#CDE5EF"]
+DiscountPolicy [label="«ABC»\nDiscountPolicy"]
+Notifier [label="«Protocol»\nNotifier"]
+Repository [label="«Protocol»\nRepository[T]"]
+CheckoutService -> {DiscountPolicy Notifier StoreCatalog}
+StoreCatalog -> Repository
+DiscountPolicy -> {NoDiscount PercentageDiscount} [dir=back,arrowtail=empty]
+Notifier -> ConsoleNotifier [dir=back,arrowtail=empty,style=dashed]
+Repository -> InMemoryRepository [dir=back,arrowtail=empty,style=dashed]
+}

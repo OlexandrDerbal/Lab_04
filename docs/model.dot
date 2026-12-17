@@ -1,0 +1,20 @@
+digraph model {
+graph [bgcolor=white, nodesep=.33, ranksep=.48, pad=.09]
+node [shape=record,style=filled,fillcolor="#EDF3F7",fontname="DejaVu Sans",fontsize=12,color="#345570",margin="0.14,0.09"]
+edge [fontname="DejaVu Sans",fontsize=10,color="#345570",fontcolor="#284256"]
+Cart [label="{Cart|add() • total • clear()}"]
+CartItem [label="{CartItem|units: int}"]
+Customer [label="{Customer|id • name}"]
+StoreCatalog [label="{StoreCatalog|search() • restock() • value}"]
+InventoryItem [label="{InventoryItem|quantity • value}"]
+Product [label="{Product|id • name}",fillcolor="#CDE5EF"]
+Category [label="{Category|name: str}"]
+Money [label="{Money|amount: Decimal}"]
+Cart -> Customer
+Cart -> CartItem [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*",labeldistance=2.1]
+StoreCatalog -> InventoryItem [label=" через сховище",style=dashed]
+CartItem -> Product
+InventoryItem -> Product
+Product -> Category
+Product -> Money
+}
