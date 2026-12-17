@@ -14,7 +14,7 @@ class Batches(Iterator[tuple[T, ...]]):
         self.source = iter(items)
         self.size = size
 
-    def __iter__(self):
+    def __iter__(self) -> "Batches[T]":
         return self
 
     def __next__(self) -> tuple[T, ...]:

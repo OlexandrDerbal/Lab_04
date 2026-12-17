@@ -1,13 +1,13 @@
 """Потокове читання CSV та очищення полів."""
 
 import csv
-from collections.abc import Iterable, Iterator
+from collections.abc import Generator, Iterable, Iterator
 from pathlib import Path
 
 from .dataset import HEADER
 
 
-def read_rows(path: Path) -> Iterator[list[str]]:
+def read_rows(path: Path) -> Generator[list[str], None, None]:
     with path.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.reader(file, strict=True)
         if tuple(next(reader, ())) != HEADER:
